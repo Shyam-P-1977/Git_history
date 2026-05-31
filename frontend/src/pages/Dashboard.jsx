@@ -6,6 +6,8 @@ import TimelineChart from '../components/TimelineChart';
 import Heatmap from '../components/Heatmap';
 import ContributorGraph from '../components/ContributorGraph';
 import InsightPanel from '../components/InsightPanel';
+import RepoStory from '../components/RepoStory';
+import RepoMilestones from '../components/RepoMilestones';
 import { api } from '../services/api';
 
 export default function Dashboard() {
@@ -13,22 +15,25 @@ export default function Dashboard() {
     const [hotspotsData, setHotspotsData] = useState([]);
     const [contributorsData, setContributorsData] = useState([]);
     const [insightsData, setInsightsData] = useState([]);
+    const [summaryData, setSummaryData] = useState(null);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const [timeline, hotspots, contributors, insights] = await Promise.all([
+                const [timeline, hotspots, contributors, insights, summary] = await Promise.all([
                     api.getTimeline(),
                     api.getHotspots(),
                     api.getContributors(),
-                    api.getInsights()
+                    api.getInsights(),
+                    api.getSummary()
                 ]);
                 setTimelineData(timeline);
                 setHotspotsData(hotspots);
                 setContributorsData(contributors);
                 setInsightsData(insights);
+                setSummaryData(summary);
                 setLoading(false);
             } catch (err) {
                 console.error(err);
@@ -49,9 +54,13 @@ export default function Dashboard() {
     return (
         <div className="max-w-7xl mx-auto px-4 py-8">
             <header className="mb-8">
-                <h1 className="text-3xl font-bold text-white mb-2">Project Dashboard</h1>
-                <p className="text-gray-400">Visualizing repository evolution and analytics</p>
+                <h1 className="text-4xl font-bold text-white mb-2 neon-text">Project Storyboard</h1>
+                <p className="text-gray-400">A simple, visual summary of how this project was built.</p>
             </header>
+            
+            <RepoStory summary={summaryData} insights={insightsData} />
+            
+            <RepoMilestones data={timelineData} />
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
                 {/* Timeline Chart - spans 2 cols */}
@@ -61,8 +70,8 @@ export default function Dashboard() {
                     className="glass-panel p-6 lg:col-span-2"
                 >
                     <div className="flex items-center gap-2 mb-6">
-                        <Activity className="text-accent-blue" />
-                        <h2 className="text-xl font-semibold">Project Timeline</h2>
+                        <Activity className="text-accent-blue neon-text" />
+                        <h2 className="text-xl font-semibold">When was the work done?</h2>
                     </div>
                     <TimelineChart data={timelineData} />
                 </motion.div>
@@ -75,8 +84,8 @@ export default function Dashboard() {
                     className="glass-panel p-6"
                 >
                     <div className="flex items-center gap-2 mb-6">
-                        <AlertCircle className="text-accent-purple" />
-                        <h2 className="text-xl font-semibold">Smart Insights</h2>
+                        <AlertCircle className="text-accent-purple neon-purple" />
+                        <h2 className="text-xl font-semibold">Key Takeaways</h2>
                     </div>
                     <InsightPanel insights={insightsData} />
                 </motion.div>
@@ -92,7 +101,7 @@ export default function Dashboard() {
                 >
                     <div className="flex items-center gap-2 mb-6">
                         <FileCode className="text-red-400" />
-                        <h2 className="text-xl font-semibold">Hotspot Files</h2>
+                        <h2 className="text-xl font-semibold">Where is the most activity?</h2>
                     </div>
                     <Heatmap data={hotspotsData} />
                 </motion.div>
@@ -106,7 +115,7 @@ export default function Dashboard() {
                 >
                     <div className="flex items-center gap-2 mb-6">
                         <Users className="text-green-400" />
-                        <h2 className="text-xl font-semibold">Top Contributors</h2>
+                        <h2 className="text-xl font-semibold">Who built this?</h2>
                     </div>
                     <ContributorGraph data={contributorsData} />
                 </motion.div>

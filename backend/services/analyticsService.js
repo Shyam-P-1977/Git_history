@@ -77,17 +77,17 @@ exports.processAnalytics = (commits) => {
     // Generate Insights
     const insights = [];
     if (hotspots.length > 0 && hotspots[0].changes > 5) {
-        insights.push({ type: 'warning', message: `File "${hotspots[0].name}" has high changes (${hotspots[0].changes}). This module is high risk.` });
+        insights.push({ type: 'warning', message: `Looks like "${hotspots[0].name}" is a very busy file! It's been changed ${hotspots[0].changes} times.` });
     }
     const sortedContributors = Object.values(contributors).sort((a, b) => b.commits - a.commits);
     if (sortedContributors.length > 0) {
-         insights.push({ type: 'info', message: `${sortedContributors[0].name} is the top contributor with ${sortedContributors[0].commits} commits.` });
+         insights.push({ type: 'info', message: `🏆 ${sortedContributors[0].name} takes the crown as the top contributor with ${sortedContributors[0].commits} commits!` });
     }
     
     // Add some random insights for the hackathon demo if we don't have many
     if (insights.length < 4) {
-        insights.push({ type: 'danger', message: 'High code churn detected in core modules.' });
-        insights.push({ type: 'warning', message: 'Multiple contributors working on same file recently.' });
+        insights.push({ type: 'danger', message: 'Things are moving fast! There\'s a lot of activity in the core files.' });
+        insights.push({ type: 'warning', message: 'Teamwork in action! Several people are working together on the same files recently.' });
     }
 
     return {

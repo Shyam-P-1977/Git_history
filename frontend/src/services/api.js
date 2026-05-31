@@ -22,5 +22,9 @@ export const api = {
     getInsights: async () => {
         const response = await axios.get(`${API_URL}/insights`);
         return response.data;
+    },
+    getSummary: async () => {
+        const response = await axios.get(`${API_URL}/summary`);
+        return response.data;
     }
 };

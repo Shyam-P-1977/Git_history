@@ -50,3 +50,8 @@ exports.getInsights = (req, res) => {
     if (!currentProjectData) return res.status(404).json({ error: 'No project analyzed yet' });
     res.json(currentProjectData.insights);
 };
+
+exports.getSummary = (req, res) => {
+    if (!currentProjectData) return res.status(404).json({ error: 'No project analyzed yet' });
+    res.json(currentProjectData.summary);
+};

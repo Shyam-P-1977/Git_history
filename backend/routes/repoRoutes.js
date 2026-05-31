@@ -7,5 +7,6 @@ router.get('/contributors', repoController.getContributors);
 router.get('/timeline', repoController.getTimeline);
 router.get('/hotspots', repoController.getHotspots);
 router.get('/insights', repoController.getInsights);
+router.get('/summary', repoController.getSummary);
 
 module.exports = router;
